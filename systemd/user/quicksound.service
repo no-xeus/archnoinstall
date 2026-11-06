@@ -1,0 +1,12 @@
+[Unit]
+Description=QuickSound daemon (virtual-mic soundboard)
+After=pipewire.service wireplumber.service
+
+[Service]
+Environment=PATH=%h/.cargo/bin:/usr/local/bin:/usr/bin
+ExecStart=/home/anza/Projects/quicksound/target/release/quicksoundctl daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

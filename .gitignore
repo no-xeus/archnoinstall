@@ -1,0 +1,31 @@
+# Allow-list: ignore everything, then opt folders in explicitly.
+# Never add: browser/chat profiles (BraveSoftware, Signal, discord clients),
+# opencode/ (contains a password + API key), zed/.
+/*
+!/.gitignore
+!/hypr/
+!/kitty/
+!/fish/
+!/nvim/
+!/waybar/
+!/quickshell/
+!/fuzzel/
+!/btop/
+!/cava/
+!/git/
+!/omarchy/
+!/caelestia/
+!/gtk-3.0/
+!/gtk-4.0/
+!/systemd/
+!/custom_arch/
+!/astro/
+!/noxfm/
+!/nwg-displays/
+!/hyprgamma/
+!/neofetch/
+!/htop/
+!/nvtop/
+!/spicetify/
+!/mimeapps.list
+**/.claude/settings.local.json

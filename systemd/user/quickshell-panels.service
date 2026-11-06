@@ -1,0 +1,8 @@
+[Unit]
+Description=Quickshell top bar panels shelf (qs -c panels)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -c panels
+Restart=on-failure
+RestartSec=2

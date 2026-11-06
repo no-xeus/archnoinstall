@@ -1,0 +1,17 @@
+{
+  "background": "#101315",
+  "darkBackground": "#0c0e10",
+  "lighterBackground": "#101315",
+  "foreground": "#cacccc",
+  "darkForeground": "#4b4e55",
+  "accent": "#798186",
+  "selection": "#343d41",
+  "muted": "#4b4e55",
+  "red": "#565d60",
+  "orange": "#d9dbdc",
+  "yellow": "#d9dbdc",
+  "green": "#9fa5a9",
+  "cyan": "#707070",
+  "blue": "#798186",
+  "magenta": "#aeaeae"
+}

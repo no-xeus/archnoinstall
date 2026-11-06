@@ -1,0 +1,6 @@
+-- Managed by Omarchy Settings (Quickshell) -- QuickSound slot
+-- hotkeys. Source of truth is the JSON state at
+-- ~/.local/state/quickshell/settings-quicksound-shortcuts.json --
+-- regenerated wholesale on every change in Settings > Sound >
+-- QuickSound. Hand edits here work but the next UI-driven change
+-- overwrites them -- edit the JSON if you want changes to stick.

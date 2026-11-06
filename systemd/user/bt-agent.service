@@ -1,0 +1,8 @@
+[Unit]
+Description=BlueZ pairing agent (bt-agent, NoInputNoOutput)
+After=graphical-session.target bluetooth.target
+
+[Service]
+ExecStart=/usr/bin/bt-agent -c NoInputNoOutput
+Restart=on-failure
+RestartSec=2

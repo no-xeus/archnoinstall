@@ -1,0 +1,13 @@
+-- Managed by Omarchy Settings (Quickshell) -- apps-per-workspace window
+-- rules. Source of truth is the JSON state at
+-- ~/.local/state/quickshell/settings-workspace-apps.json -- this file is
+-- regenerated wholesale from that JSON on every change made in the
+-- Settings app's Workspaces section. Hand edits here work (Hyprland
+-- doesn't care where a rule comes from) but the next UI-driven change
+-- overwrites them -- edit the JSON if you want changes to stick.
+-- Rules only affect NEW windows as they map; already-open windows are
+-- never retroactively moved. Floating placements: size/move in logical
+-- px, move relative to the monitor, below the bar, gaps applied.
+
+-- Workspace 4 (DP-3)
+o.window("^brave-browser-nightly$", { workspace = "4", float = true, size = { 941, 619 }, move = { 967, 82 } }) -- brave-browser-nightly (live, float)

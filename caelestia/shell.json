@@ -1,0 +1,25 @@
+{
+    "appearance": {
+        "transparency": {
+            "enabled": true
+        }
+    },
+    "background": {
+        "wallpaperEnabled": true
+    },
+    "bar": {
+        "persistent": true
+    },
+    "dashboard": {
+        "performance": {
+            "showBattery": false
+        },
+        "showPerformance": true,
+        "showWeather": false
+    },
+    "services": {
+        "smartScheme": true,
+        "useFahrenheit": false,
+        "useTwelveHourClock": false
+    }
+}

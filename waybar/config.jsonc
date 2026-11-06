@@ -1,0 +1,179 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 4,
+  "margin-top": 6,
+  "margin-left": 10,
+  "margin-right": 10,
+
+  // Left slot intentionally empty: the monitor buttons + desktop grid are
+  // drawn over it by Quickshell (~/.config/quickshell/panels/panels/
+  // WorkspacePanel.qml), which replaced the native hyprland/workspaces
+  // module -- it shows every monitor's desktops on every bar, not just the
+  // bar's own. Scroll over it still steps desktops (e+1/e-1).
+  "modules-left": [],
+  "modules-center": ["hyprland/window"],
+  "modules-right": [
+    "custom/sound",
+    "custom/db-meter",
+    "network",
+    "bluetooth",
+    "custom/display",
+    "custom/hyprgamma",
+    "custom/notifications",
+    "group/app-menu",
+    "clock"
+  ],
+
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 60,
+    "separate-outputs": true
+  },
+
+  // Volume readout, backed by soundctl (~/Projects/soundctl). Click opens
+  // the Quickshell mixer panel (sliders for default output + input, see
+  // ~/.config/quickshell/panels) -- same left-click-opens-panel convention
+  // as network/bluetooth below. Right-click is a quick mute toggle without
+  // opening the panel; scroll adjusts volume directly from the bar.
+  "custom/sound": {
+    "exec": "~/.config/waybar/scripts/sound.sh status",
+    "return-type": "json",
+    "interval": 3,
+    "on-click": "qs ipc -c panels call panels toggle sound",
+    "on-click-right": "~/.config/waybar/scripts/sound.sh toggle-mute",
+    "on-scroll-up": "~/.config/waybar/scripts/sound.sh vol-up",
+    "on-scroll-down": "~/.config/waybar/scripts/sound.sh vol-down"
+  },
+
+  // Live peak dBFS of the default sink's monitor stream (real signal
+  // level, computed from captured PCM via scripts/db-meter.py -- NOT the
+  // same thing as custom/sound's volume/gain percentage above). No
+  // "interval": the script streams a fresh JSON line every ~100ms on its
+  // own, continuously, rather than being polled.
+  "custom/db-meter": {
+    "exec": "~/.config/waybar/scripts/db-meter.py",
+    "return-type": "json"
+  },
+
+  // Icon-only (fa-wifi  / fa-ethernet , both verified present in
+  // the installed Font Awesome 7 Free Solid font, see waybar README). The
+  // essid/ifname/signal/IP text that used to be the bar label moved to the
+  // tooltip; state (disconnected/disabled) still reads via CSS dimming.
+  "network": {
+    "format-wifi": "",
+    "format-ethernet": "",
+    "format-linked": "",
+    "format-disconnected": "",
+    "format-disabled": "",
+    "tooltip-format-wifi": "{essid}  {signalStrength}%\n{ipaddr}/{cidr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+    "tooltip-format-disconnected": "Disconnected",
+    // Opens the Quickshell network panel (wifi list, wired status).
+    "on-click": "qs ipc -c panels call panels toggle network"
+  },
+
+  // Icon-only always (fa-bluetooth-b -- lives in the Brands face, not
+  // Free Solid, see style.css #bluetooth font-family), including once
+  // connected -- the device's alias and battery % (BlueZ's Battery1, with
+  // a UPower fallback for devices that don't expose it, e.g. Bluetooth
+  // Classic HID gamepads) live in the Quickshell bluetooth panel's device
+  // list instead (~/.config/quickshell/panels/panels/BluetoothContent.qml),
+  // not directly on the bar -- rename via that panel's pencil icon, or
+  // `bluetoothctl set-alias`. The hover tooltip still surfaces alias/
+  // address/battery per connected device for a quick glance.
+  "bluetooth": {
+    "format": "",
+    "format-connected": "",
+    "format-off": "",
+    "format-disabled": "",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+    // Left-click opens the Quickshell bluetooth panel (device list, power
+    // toggle); right-click is a one-step power toggle without opening it.
+    "on-click": "qs ipc -c panels call panels toggle bluetooth",
+    "on-click-right": "~/.config/waybar/scripts/bluetooth-toggle.sh"
+  },
+
+  // Opens the Quickshell display panel (monitor layout at a glance, plus
+  // a button inside it to launch nwg-displays for actual rearranging).
+  "custom/display": {
+    "format": "",
+    "tooltip-format": "Display configuration",
+    "on-click": "qs ipc -c panels call panels toggle display"
+  },
+
+  // Launches the hyprgamma app (~/Projects/hyprgamma) -- per-application
+  // gamma/color-temperature control built on hyprsunset. hyprgamma is a
+  // unique GApplication that hides (rather than quits) on window-close, so
+  // clicking this after the first launch just re-presents the same running
+  // instance instead of spawning a new one.
+  "custom/hyprgamma": {
+    "format": "",
+    "tooltip-format": "Gamma / color temperature (hyprgamma)",
+    "on-click": "~/Projects/hyprgamma/bin/hyprgamma"
+  },
+
+  // Bell: Quickshell's NotificationServer (qs -c panels) owns
+  // org.freedesktop.Notifications since 2026-08-22, replacing mako -- see
+  // ~/.config/quickshell/panels/panels/NotificationState.qml. This module
+  // is signal-driven (state writes notifications-status.json and pokes
+  // RTMIN+8 on every change), not polled -- `interval` here is only a slow
+  // fallback in case a signal is ever missed.
+  "custom/notifications": {
+    "exec": "~/.config/waybar/scripts/notifications.sh status",
+    "return-type": "json",
+    "signal": 8,
+    "interval": 3600,
+    // No tooltip-format -- custom modules with return-type json display
+    // the JSON's own "tooltip" field verbatim (see notifications.sh);
+    // a tooltip-format here is a builtin-module concept (network/
+    // bluetooth's {essid} etc.) and errored ("argument not found") when
+    // tried, same as custom/sound doesn't set one either.
+    // Left-click opens the Quickshell notifications shelf (history list,
+    // mode switcher); right-click is a one-step mute toggle without
+    // opening it -- same convention as sound/bluetooth above.
+    "on-click": "qs ipc -c panels call panels toggle notifications",
+    "on-click-right": "~/.config/waybar/scripts/notifications.sh toggle-mute"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  // Hidden drawer: click the menu icon to reveal the system tray (Steam,
+  // Discord, and any other app's icon that's currently running), click
+  // again to slide it back away. First module is the always-visible leader.
+  "group/app-menu": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 400,
+      "children-class": "app-menu-hidden",
+      "click-to-reveal": true,
+      "transition-left-to-right": false
+    },
+    "modules": ["custom/app-menu", "tray"]
+  },
+
+  // Scroll (either direction) opens the Omarchy Settings app -- same IPC
+  // call as bindings.lua's SUPER+I (see ~/.config/hypr/bindings.lua) -- so
+  // it's reachable from the bar even though the tray it's grouped with
+  // stays hidden until clicked.
+  "custom/app-menu": {
+    "format": "",
+    "tooltip-format": "App tray (scroll to open Settings)",
+    "on-scroll-up": "qs ipc -c settings call settings toggle \"\"",
+    "on-scroll-down": "qs ipc -c settings call settings toggle \"\""
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%Y-%m-%d  %H:%M}"
+    // Reserved for a future on-click calendar popup, e.g.:
+    // "on-click": "gnome-calendar"
+  }
+}

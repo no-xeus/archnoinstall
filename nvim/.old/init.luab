@@ -1,0 +1,246 @@
+vim.cmd.colorscheme("habamax")
+vim.opt.termguicolors = true
+
+vim.opt.number = true --display line numbers
+vim.opt.relativenumber = true
+vim.opt.cursorline = true
+vim.opt.wrap = false
+vim.opt.scrolloff = 10
+vim.opt.sidescrolloff = 10
+
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
+vim.opt.expandtab = true
+vim.opt.smartindent = true
+vim.opt.autoindent = true
+
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
+
+vim.opt.signcolumn = "yes"
+vim.opt.colorcolumn = "100"
+vim.opt.showmatch = true
+vim.opt.cmdheight = 1
+vim.opt.completeopt = "menuone,noinsert,noselect" --completions char
+vim.opt.showmode = false
+vim.opt.pumheight = 10 --popup menu height
+vim.opt.pumblend = 10  -- opacity 
+vim.opt.winblend = 0 -- floating window opacity 
+vim.opt.conceallevel = 0
+vim.opt.concealcursor = "" -- do not hide the cursor line in markup
+vim.opt.lazyredraw = true
+vim.opt.synmaxcol = 300
+vim.opt.fillchars = { eob = " " }
+
+local undodir = vim.fn.expand("~/.vim/undodir")
+if
+	vim.fn.isdirectory(undodir) == 0
+then
+	vim.fn.mkdir(undodir, "p")
+end
+
+vim.opt.backup = false
+vim.opt.writebackup = false
+vim.opt.swapfile  = false 
+vim.opt.undofile = true
+vim.opt.undodir = undodir
+vim.opt.updatetime = 300
+vim.opt.timeoutlen = 500
+vim.opt.ttimeoutlen = 0
+vim.opt.autoread = true
+vim.opt.autowrite = false
+
+vim.opt.hidden = true 
+vim.opt.errorbells = false 
+vim.opt.backspace = "indent,eol,start"
+vim.opt.autochdir = false
+vim.opt.iskeyword:append("-")
+vim.opt.path:append("**")
+vim.opt.selection = "inclusive"
+vim.opt.mouse = "a"
+vim.opt.clipboard:append("unnamedplus")
+vim.opt.modifiable = true
+vim.opt.encoding = "utf-8"
+
+vim.opt.guicursor = 
+	"n-v-c:block,i-ci-ve:block,r-cr:hor20,o:hor50,a:blinkwait700-blinkoff400-blinkon250-Cursor/lCursor,sm:block-blinkwait175-blinkoff150-blinkon75" -- cursor blinking and settings
+
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 99
+
+vim.opt.splitbelow = true
+vim.opt.splitright = true
+
+vim.opt.wildmenu = true
+vim.opt.wildmode = "longest:full,full"
+vim.opt.diffopt:append("linematch:60")
+vim.opt.redrawtime = 10000
+vim.opt.maxmempattern = 20000
+
+--statusline
+---
+---statusline
+
+-- Git branch function with caching and NerdFont Icon
+local cached_branch = ""
+local last_check = 0 
+local function git_branch()
+  local now = vim.loop.now()
+  if now - last_check > 5000 then --check every 5second
+    cached_branch = vim.fn.system("git branch --show-current 2>/dev/null | tr -d '\n'")
+    last_check = now
+  end
+  if cached_branch ~= "" then
+    return " \u{e725} " .. cached_branch .. " " --nf-dev-git_branch
+  end
+  return ""
+end
+
+-- File type with Nerd Font icon
+local icons = {
+  -- languages
+  lua = "\u{e620}",
+  python = "\u{e73c}",
+  javascript = "\u{e781}",
+  javascriptreact = "\u{e7ba}",
+  typescript = "\u{e628}",
+  typescriptreact = "\u{e7ba}",
+  rust = "\u{e7a8}",
+  go = "\u{e626}",
+  c = "\u{e61e}",
+  cpp = "\u{e61d}",
+  java = "\u{e738}",
+  kotlin = "\u{e634}",
+  swift = "\u{e755}",
+  php = "\u{e73d}",
+  ruby = "\u{e739}",
+  perl = "\u{e769}",
+  haskell = "\u{e777}",
+  elixir = "\u{e62d}",
+  erlang = "\u{e7b1}",
+  clojure = "\u{e768}",
+  scala = "\u{e737}",
+  cs = "\u{f81a}",
+  fsharp = "\u{e7a7}",
+  ocaml = "\u{e67a}",
+  dart = "\u{e798}",
+  r = "\u{f25d}",
+  julia = "\u{e624}",
+  zig = "\u{e6a9}",
+  nim = "\u{e677}",
+  vue = "\u{fd42}",
+  svelte = "\u{e697}",
+
+  -- markup / data
+  html = "\u{e736}",
+  css = "\u{e749}",
+  scss = "\u{e749}",
+  sass = "\u{e74b}",
+  less = "\u{e758}",
+  json = "\u{e60b}",
+  jsonc = "\u{e60b}",
+  yaml = "\u{e615}",
+  toml = "\u{e615}",
+  markdown = "\u{e73e}",
+  xml = "\u{e619}",
+  graphql = "\u{e662}",
+  sql = "\u{e706}",
+  proto = "\u{e5fc}",
+
+  -- scripting / shell
+  sh = "\u{f489}",
+  bash = "\u{f489}",
+  zsh = "\u{f489}",
+  fish = "\u{f489}",
+  ps1 = "\u{ebc7}",
+  vim = "\u{e62b}",
+
+  -- infra / build / containers
+  dockerfile = "\u{f308}",
+  ["docker-compose"] = "\u{f308}",
+  make = "\u{e779}",
+  cmake = "\u{e794}",
+  terraform = "\u{e69a}",
+}
+
+local default_icon = "\u{f15b}" -- nf-fa-file, fallback for unmapped filetypes
+
+local function file_type()
+  local ft = vim.bo.filetype
+  if ft == "" then
+    return ""
+  end
+
+  -- ft can be compound, e.g. "yaml.docker-compose"
+  local icon = icons[ft]
+  if not icon then
+    for part in ft:gmatch("[^%.]+") do
+      icon = icons[part]
+      if icon then
+        break
+      end
+    end
+  end
+
+  return " " .. (icon or default_icon) .. " " .. ft .. " "
+end
+
+
+--File size with nerd font icon 
+local function file_size()
+  local size = vim.fn.getfsize(vim.fn.expand("%"))
+  if size < 1024 then
+    size_str = size .. "B"
+  elseif size < 1024 * 1024 then
+    size_str = string.format("%.1fk", size / 1024)
+  else
+    size_str = string.format("%.1fM", size / 1024 / 1024)
+  end
+  return " \u{f016} " .. size_str .. " "
+end 
+
+-- Mode indicators with Nerd Font icons
+local function mode_icon()
+  local mode = vim.fn.mode()
+  local modes = {
+    n = " \u{f121} NORMAL",
+    i = " \u{f11c} INSERT",
+    v = " \u{f0168} VISUAL",
+    V = " \u{f0168} V-LINE",
+    ["\22"] = " \u{f0168} V-BLOCK",
+    c = " \u{f120} COMMAND",
+    s = " \u{f0c5} SELECT",
+    S = " \u{f0c5} S-LINE",
+    ["\19"] = " \u{f0c5} S-BLOCK",
+    R = " \u{f044} REPLACE",
+    r = " \u{f044} REPLACE",
+    ["!"] = " \u{f489} SHELL",
+    t = " \u{f120} TERMINAL",
+  }
+  return modes[mode] or (" \u{f059} " .. mode)
+end
+
+_G.mode.icon = mode_icon
+_G.git_branch = git_branch
+_G.file_type = file_type
+_G.file_size = file_size
+
+vim.cmd([[
+  highlight StatusLineBold gui=bold cterm=bold
+]])
+
+--function to change status line based on window focus
+local function setup_dynamic_statusline()
+  vim.api.nvim_create_autocmd({ "WindEnter", "BufEnter" }, {
+    callbakc = function()
+      vim.opt_local.statusline = table.concat({
+        " ",
+        "%StatusLineBold#",
+        "%{v:lua.mode_icon()}",
+        "
+      })
+  }

@@ -1,0 +1,8 @@
+[Unit]
+Description=Quickshell settings app (qs -c settings)
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -c settings
+Restart=on-failure
+RestartSec=2

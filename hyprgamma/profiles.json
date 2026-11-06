@@ -1,0 +1,50 @@
+{
+  "monitors": {
+    "DP-2": {
+      "default": {
+        "gamma": 100.0,
+        "temperature": 6000,
+        "contrast": 100.0
+      },
+      "apps": {
+        "steam_app_1874880": {
+          "gamma": 27.0,
+          "temperature": 10000,
+          "contrast": 140.0,
+          "enabled": false
+        }
+      }
+    },
+    "HDMI-A-2": {
+      "default": {
+        "gamma": 100.0,
+        "temperature": 6000,
+        "contrast": 100
+      },
+      "apps": {}
+    },
+    "DP-3": {
+      "default": {
+        "gamma": 100,
+        "temperature": 6000,
+        "contrast": 100
+      },
+      "apps": {
+        "steam_app_1874880": {
+          "gamma": 40.0,
+          "temperature": 6800,
+          "contrast": 120.0,
+          "enabled": false
+        }
+      }
+    },
+    "HDMI-A-1": {
+      "default": {
+        "gamma": 100,
+        "temperature": 6000,
+        "contrast": 100
+      },
+      "apps": {}
+    }
+  }
+}
