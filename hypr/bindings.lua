@@ -77,3 +77,15 @@ o.bind("SUPER + E", "File Explorer", "noxfm")
 -- hyprquickframe for screenshot capture instead.
 hl.unbind("SUPER + SHIFT + S")
 o.bind("SUPER + SHIFT + S", "Screenshot", "hyprquickframe")
+-- Same tool opened in "Text" (OCR) mode: select a region, its text goes to
+-- the clipboard. The tool is forked into ~/.config/quickshell/HyprQuickFrame
+-- (overrides the /etc/xdg package copy); OCR lives in scripts/ocr.sh there.
+o.bind("SUPER + SHIFT + T", "Copy text from screen", "env HQF_ACTION=ocr hyprquickframe")
+
+-- SUPER+L locks the session (noxeuxlock, ~/.config/quickshell/noxeuxlock/SPEC.md).
+-- Goes through logind so every lock path is the same one; noxeuxlock-watch
+-- turns the Session.Lock signal into the actual lock. Omarchy had SUPER+L on
+-- "Toggle workspace layout" (omarchy-hyprland-workspace-layout-toggle);
+-- unbound here, rebind it elsewhere if you used it.
+hl.unbind("SUPER + L")
+o.bind("SUPER + L", "Lock screen", "loginctl lock-session")

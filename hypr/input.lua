@@ -10,7 +10,12 @@
 -- gives the VER key back its usual job.
 hl.config({
   input = {
-    kb_options = "shift:both_capslock_cancel",
+    -- French + Russian; Super+Space switches between them. (Right Alt is
+    -- AltGr on the French layout, so the Alt-based toggles would break @ # etc.)
+    kb_layout = "fr,ru",
+    kb_options = "shift:both_capslock_cancel,grp:win_space_toggle",
+    -- Flat profile = no mouse acceleration (libinput default is adaptive).
+    accel_profile = "flat",
   },
 })
 

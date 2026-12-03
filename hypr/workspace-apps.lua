@@ -7,5 +7,3 @@
 -- placements: size/move in logical px, move relative to the monitor,
 -- below the bar, gaps applied.
 
--- Monitor 1 DP-3, desktop 1 (workspace 1)
-o.window("^brave-browser-nightly$", { workspace = "1" }) -- brave-browser-nightly (live, tile)

@@ -53,3 +53,10 @@
 -- (~/.config/kitty/kitty.conf), so drop Omarchy's window-wide default opacity
 -- here to keep text crisp and avoid stacking two opacities.
 o.window({ tag = "terminal" }, { tag = "-default-opacity", opacity = "1 1" })
+
+-- Never change a monitor's color profile on its own. The BenQ on HDMI-A-2
+-- advertises HDR10, so with the defaults a fullscreen video flagged HDR/wide
+-- color switched it to HDR (10-bit, PQ) and back on exit: a mode change that
+-- also makes that monitor drop and re-sync. send_content_type tells the
+-- monitor "video/game" content, which can make it swap picture presets.
+hl.config({ render = { cm_auto_hdr = 0, send_content_type = false } })

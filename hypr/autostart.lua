@@ -1,6 +1,13 @@
 -- Extra autostart processes.
 -- Using o.exec_on_start (not o.launch_on_start) since the latter wraps
 -- commands in "uwsm-app --", and uwsm isn't installed on this system.
+
+-- noxeuxlock login splash first, so it covers the desktop while the rest
+-- starts (black screen, theme-default wallpaper, bar popping in). It also
+-- sets the per-screen wallpapers (scripts/wallpaper.sh apply --login).
+-- Once per session: a reload doesn't show it again.
+o.exec_on_start(os.getenv("HOME") .. "/.config/quickshell/noxeuxlock/scripts/splash.sh")
+
 o.exec_on_start("waybar")
 
 -- Notification daemon: mako owned org.freedesktop.Notifications here until
@@ -31,3 +38,9 @@ o.exec_on_start("systemctl --user restart bt-agent.service")
 -- D-Bus activation environment to offer screen share (e.g. to Discord); without
 -- this re-import it can start before Hyprland sets them and never see them.
 o.exec_on_start("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+
+-- noxeuxlock lock screen + its logind bridge (~/.config/quickshell/noxeuxlock).
+-- `start`, not `restart` like the units above: restarting the locker on a
+-- `hyprctl reload` while the screen is locked would flash the lockdead
+-- screen before it re-locks. Unit edits need a manual restart instead.
+o.exec_on_start("systemctl --user start noxeuxlock.service noxeuxlock-watch.service")
